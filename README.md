@@ -4,9 +4,9 @@ Runs SecurAppt's `cicd_pipeline_source_correlation_scanner` tool against
 this repository on every push/PR, and fails the build if a finding at or
 above a chosen severity shows up.
 
-The tool itself lives in [SecurAppt](https://www.securappt.tech) (the
-`blsproject` Django app) and analyzes GitHub Actions workflows together
-with the repo's own source code, correlating a risky workflow
+The tool itself lives in [SecurAppt](https://www.securappt.tech) and
+analyzes GitHub Actions workflows together with the repo's own source
+code, correlating a risky workflow
 (unpinned action, `pull_request_target` checkout, script injection) with
 a hardcoded secret in a script that workflow actually runs.
 
