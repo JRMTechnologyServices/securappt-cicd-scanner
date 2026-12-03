@@ -1,0 +1,31 @@
+name: "SecurAppt CI/CD Pipeline Scanner"
+description: "Runs SecurAppt's CI/CD pipeline + source correlation scanner against this repository and fails the build past a severity threshold."
+inputs:
+  api-key:
+    description: "SecurAppt API key (create one from your account's API Keys page)."
+    required: true
+  repo-path:
+    description: "Path to the repository to scan."
+    required: false
+    default: ${{ github.workspace }}
+  severity-threshold:
+    description: "Fail the build at or above this severity (low, medium, high)."
+    required: false
+    default: "high"
+  api-base:
+    description: "SecurAppt API base URL."
+    required: false
+    default: "https://www.securappt.tech/api/v1"
+runs:
+  using: "composite"
+  steps:
+    - name: Run SecurAppt scan
+      shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}
+      run: |
+        python3 -m securappt_cicd_scanner.cli \
+          --repo-path "${{ inputs.repo-path }}" \
+          --api-key "${{ inputs.api-key }}" \
+          --api-base "${{ inputs.api-base }}" \
+          --severity-threshold "${{ inputs.severity-threshold }}"
